@@ -1,0 +1,49 @@
+/* Structure of Linked List Node
+class Node {
+    int data;
+    Node next;
+
+    Node(int x) {
+        data = x;
+        next = null;
+    }
+}*/
+
+// Recursive Approach
+class Solution {
+    public boolean searchKey(Node head, int key) {
+        // Code here
+        // Base condition 1: If the linked list is empty, key is not found
+        if(head==null){
+            return false;
+        }
+        // Base condition 2: If the current node's data matches the key, return true
+        if(head.data==key){
+            return true;
+        }
+        // Recursive call: Move to the next node and search for the key
+        return searchKey(head.next,key);
+    }
+}
+
+/*
+Example:
+Linked List: 10 -> 20 -> 30 -> null
+Key = 20
+
+Step 1: searchKey(10, 20)
+        10 != 20, so call searchKey(20, 20)
+
+Step 2: searchKey(20, 20)
+        20 == 20, so return true.
+
+The true result travels back to the previous function call.
+
+Output: true
+
+Time Complexity: O(n)
+- In the worst case, we visit all n nodes.
+
+Space Complexity: O(n)
+- Recursive calls are stored in the call stack.
+*/
