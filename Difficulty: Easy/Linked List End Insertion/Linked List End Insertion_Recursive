@@ -1,0 +1,53 @@
+/*
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data = x;
+        next = null;
+    }
+}
+*/
+class Solution {
+    public Node insertAtEnd(Node head, int x) {
+        // code here
+        // Linked List Recursive Approach
+        // Base condition: If the list is empty,
+        // create a new node and return it
+        if(head==null){
+           return new Node(x);
+        }
+        // Recursive call: Move to the next node
+        // The returned node is connected to the current node
+        head.next = insertAtEnd(head.next,x);
+        return head;  // Return the current node to the previous recursive call
+    }
+        
+}
+
+/*
+Example:
+Linked List: 10 -> 20 -> 30 -> null
+Insert: 40
+
+Recursive calls (going forward):
+
+insertAtEnd(10, 40)
+    insertAtEnd(20, 40)
+        insertAtEnd(30, 40)
+            insertAtEnd(null, 40)
+                Creates and returns Node(40)
+
+Returning (unwinding recursion):
+
+Node 30 -> Node 40
+Node 20 -> Node 30 -> Node 40
+Node 10 -> Node 20 -> Node 30 -> Node 40
+
+Final Linked List:
+10 -> 20 -> 30 -> 40 -> null
+
+Time Complexity: O(n)
+Space Complexity: O(n) - Recursive call stack.
+*/
