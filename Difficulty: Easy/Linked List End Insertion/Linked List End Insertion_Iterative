@@ -1,0 +1,47 @@
+/*
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data = x;
+        next = null;
+    }
+}
+*/
+// Linked List Iterative Approach
+class Solution {
+    public Node insertAtEnd(Node head, int x) {
+        // code here
+        // Create a new node with the given value
+        Node newNode = new Node(x);
+        // Start traversal from the head
+        Node current=head;
+         // If the linked list is empty, new node becomes the head
+        if(head==null){
+            head=newNode;
+            newNode.next=null;
+            return head;
+        }
+         // Traverse until the last node
+        while(current.next!=null){
+            current=current.next;
+        }
+        
+        // Connect the last node to the new node
+        current.next= newNode;
+        // New node points to null because it is the last node
+        newNode.next=null;
+    return head;
+    }
+}
+
+/*
+Example:
+Original List: 10 -> 20 -> 30 -> null
+Insert: 40
+Result: 10 -> 20 -> 30 -> 40 -> null
+
+Time Complexity: O(n) - Traversing the linked list.
+Space Complexity: O(1) - Constant auxiliary space.
+*/
